@@ -141,7 +141,8 @@ for graph_size in config["graph_sizes"]:
             case "ViTscratch":
                 model = ViT_scratch(graph_size)
             case "ViTpretrained":
-                model = ViT_pretrained(graph_size)
+                # no ImageNet download: all weights are overwritten by the trained checkpoint below
+                model = ViT_pretrained(graph_size, pretrained=False)
             case _:
                 raise ValueError("Model not found")
         # Load weights from saved_models

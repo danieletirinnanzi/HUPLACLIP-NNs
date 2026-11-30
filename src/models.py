@@ -146,7 +146,10 @@ class ViT_scratch(nn.Module):
 
 
 class ViT_pretrained(nn.Module):
-    def __init__(self, graph_size):
+    def __init__(self, graph_size, pretrained=True):
+        # pretrained=False builds the same architecture without downloading ImageNet weights
+        # (useful at test time, when a trained checkpoint overwrites all parameters anyway,
+        # and on compute nodes without internet access)
         super().__init__()
         self.graph_size = graph_size
 
@@ -157,7 +160,7 @@ class ViT_pretrained(nn.Module):
         # Initialize the model with the required img_size and patch_size
         self.model = create_model(
             "vit_base_patch16_224",
-            pretrained=True,
+            pretrained=pretrained,
             img_size=graph_size,
             patch_size=patch_size,
             in_chans=1,
